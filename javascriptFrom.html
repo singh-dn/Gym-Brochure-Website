@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login and Registration</title>
+    <script>
+        // Store registered users
+        let users = [];
+
+        // Registration Function
+        function register() {
+            const regUsername = document.getElementById('reg-username').value;
+            const regPassword = document.getElementById('reg-password').value;
+
+            if (regUsername && regPassword) {
+                users.push({ username: regUsername, password: regPassword });
+                alert("Registration successful!");
+                console.log("Registered Users:", users);
+            } else {
+                alert("Please fill in all fields to register.");
+            }
+        }
+
+        // Login Function
+        function login() {
+            const loginUsername = document.getElementById('login-username').value;
+            const loginPassword = document.getElementById('login-password').value;
+
+            const user = users.find(u => u.username === loginUsername && u.password === loginPassword);
+
+            if (user) {
+                alert(`Welcome, ${loginUsername}! Login successful.`);
+            } else {
+                alert("Invalid username or password.");
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+    <form onsubmit="register(); return false;">
+        <label for="reg-username">Username:</label><br>
+        <input type="text" id="reg-username" required><br><br>
+        
+        <label for="reg-password">Password:</label><br>
+        <input type="password" id="reg-password" required><br><br>
+        
+        <button type="submit">Register</button>
+    </form>
+
+    <hr>
+
+    <h2>Login Form</h2>
+    <form onsubmit="login(); return false;">
+        <label for="login-username">Username:</label><br>
+        <input type="text" id="login-username" required><br><br>
+        
+        <label for="login-password">Password:</label><br>
+        <input type="password" id="login-password" required><br><br>
+        
+        <button type="submit">Login</button>
+    </form>
+
+</body>
+</html>
